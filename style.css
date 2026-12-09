@@ -194,13 +194,33 @@ nav {
     font-size: 1.1rem;        
     letter-spacing: 2px;       
 }
-       .flecha {
+   /* Flechas de las sedes */
+.flecha-sede {
     width: 0;
-    height: 0; 
-    border-left: 16px solid transparent; 
-    border-right: 16px solid transparent; 
+    height: 0;
+
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
     border-bottom: 16px solid #15415C;
-     }
+
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+/* Girar flecha al abrir la sede */
+details[open] .flecha-sede {
+    transform: rotate(180deg);
+}
+
+/* Ocultar marcador predeterminado */
+.boton-sede {
+    list-style: none;
+}
+
+.boton-sede::-webkit-details-marker {
+    display: none;
+}
+
 .caja-logos img {
     height: 8cap;
     width: auto;
@@ -477,6 +497,24 @@ body.detalle-body {
     display: block;
 }
 
+/* Efecto hover para las tarjetas de suscripciones */
+.tarjeta-sus {
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-sus img {
+    transition: filter 0.3s ease;
+}
+
+/* Resplandor dorado al pasar el mouse */
+.tarjeta-sus:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px #EAD363)
+            drop-shadow(0 0 25px rgba(234, 211, 99, 0.6));
+}
+
+
 
 
 /* Combos */
@@ -523,6 +561,90 @@ body.detalle-body {
 .slider-nav a:hover{
     opacity: 100%;
 } 
+
+/* Contenedor del carrusel */
+.slider-wrapper {
+    position: relative;
+}
+
+/* Flechas */
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    padding: 10px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.flecha img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+
+/* Flechas del carrusel */
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: rgba(22, 21, 21, 0.75);
+    border: 2px solid #EAD363;
+    border-radius: 50%;
+
+    cursor: pointer;
+    z-index: 20;
+
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+/* Imagen de las flechas */
+.flecha img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+
+    transform: scale(1.3);
+    filter: brightness(0) invert(1);
+
+    transition: all 0.3s ease;
+}
+
+/* Posición */
+.flecha-izquierda {
+    left: 25px;
+}
+
+.flecha-derecha {
+    right: 25px;
+}
+
+/* Efecto hover */
+.flecha:hover {
+    background: #EAD363;
+    box-shadow: 0 0 15px #EAD363,
+                0 0 30px rgba(234, 211, 99, 0.5);
+
+    transform: translateY(-50%) scale(1.12);
+}
+
+/* Imagen al pasar el mouse */
+.flecha:hover img {
+    filter: brightness(0);
+}
+
 
 
 
@@ -799,4 +921,146 @@ footer .copy{
     flex-direction: column;
 }
 
+}
+
+
+/* FOOTER */
+.footer-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 15px;
+}
+
+/* Botón de sugerencias */
+.btn-sugerencias {
+    background: #EAD363;
+    color: #161515;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-sugerencias:hover {
+    background: #fff0a0;
+    box-shadow: 0 0 15px #EAD363;
+    transform: translateY(-3px);
+}
+
+/* Navegación */
+.nav-section nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-section nav a {
+    color: #E6FCF8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-section nav a:hover {
+    color: #EAD363;
+}
+
+/* FONDO DEL MODAL */
+.modal-sugerencias {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.modal-sugerencias[hidden] {
+    display: none !important;
+}
+
+/* CONTENIDO DEL FORMULARIO */
+.modal-content {
+    position: relative;
+    background: #15415C;
+    color: #E6FCF8;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #EAD363;
+    box-shadow: 0 0 25px rgba(234, 211, 99, 0.2);
+}
+
+.modal-content h3 {
+    color: #EAD363;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+}
+
+/* Cerrar ventana */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #EAD363;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Campos */
+.modal-content label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.modal-content input,
+.modal-content textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px;
+    border: 1px solid #EAD363;
+    border-radius: 8px;
+    background: #161515;
+    color: white;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: 2px solid #EAD363;
+}
+
+/* Botón enviar */
+.btn-enviar {
+    width: 100%;
+    padding: 13px;
+    background: #EAD363;
+    color: #161515;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-enviar:hover {
+    background: #fff0a0;
+    box-shadow: 0 0 12px #EAD363;
 }

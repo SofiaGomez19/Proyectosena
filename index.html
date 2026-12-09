@@ -11,10 +11,10 @@
 
    
     <header>
-     <img src="imagenes/logo.png" alt="logo">
+     <img src="TODASIMAGENES/imagenes/logo.png" alt="logo">
      <nav>
         <a href="#">ZYBYN GAMING</a>
-        <img src="emojis/tituloemoji.png" alt="Icono Gaming" class="nav-icono">
+        <img src="TODASIMAGENES/Emojis/tituloemoji.png" alt="Icono Gaming" class="nav-icono">
      </nav>
 
      <!--Botón hamburguesa-->
@@ -72,7 +72,7 @@
             <details class="bloque-sede">
             <summary class="boton-sede">
                 <span>ENGATIVÁ</span>
-                <span class="flecha"></span>
+                <span class="flecha-sede"></span>
             </summary>
             
             <div class="caja-logos">
@@ -87,14 +87,12 @@
         <details class="bloque-sede">
             <summary class="boton-sede">
                 <span>SUBA</span>
-                <span class="flecha"></span>
+                <span class="flecha-sede"></span>
             </summary>
             
             <div class="caja-logos">
                 <img src="TODASIMAGENES/imagenes/pcgamer.png" alt="PC Gamer">
-                <img src="TODASIMAGENES/imagenes/xboxone.png" alt="Xbox One">
                 <img src="TODASIMAGENES/imagenes/ps5.png" alt="PS5">
-                <img src="TODASIMAGENES/imagenes/ps4pro.png" alt="PS4 Pro">
                 <img src="TODASIMAGENES/imagenes/xsserie.png" alt="Xbox Series X/S">
             </div>
         </details>
@@ -167,18 +165,33 @@
     
 
 
-</section> <section id="precios" class="container">
-     <div class="slider-wrapper">
-    <div class="slider">
-        <img id="slider-1" src="TODASIMAGENES/Combos/comb1.png" alt="Combo1">
-        <img id="slider-2" src="TODASIMAGENES/Combos/comb2.png" alt="Combo2">
-        <img id="slider-3" src="TODASIMAGENES/Combos/comb3.png" alt="Combo3">
+
+<section id="precios" class="container">
+    <div class="slider-wrapper">
+
+        <button class="flecha flecha-izquierda" onclick="moverSlider(-1)">
+            <img src="TODASIMAGENES/Iconos/arrowleft.png" alt="Anterior">
+        </button>
+
+        <div class="slider">
+            <img id="slider-1" src="TODASIMAGENES/Combos/comb1.png" alt="Combo 1">
+            <img id="slider-2" src="TODASIMAGENES/Combos/comb2.png" alt="Combo 2">
+            <img id="slider-3" src="TODASIMAGENES/Combos/comb3.png" alt="Combo 3">
+        </div>
+
+        <button class="flecha flecha-derecha" onclick="moverSlider(1)">
+            <img src="TODASIMAGENES/Iconos/arrowright.png" alt="Siguiente">
+        </button>
+
+        <div class="slider-nav">
+            <a href="#slider-1"></a>
+            <a href="#slider-2"></a>
+            <a href="#slider-3"></a>
+        </div>
+
     </div>
-    <div class="slider-nav">
-        <a href="#slider-1"></a>
-        <a href="#slider-2"></a>
-        <a href="#slider-3"></a>
-</div> 
+</section>
+
 
 
 
@@ -245,44 +258,74 @@
         </a>
     </div>
     
-    <a href="sugerencias.php" class="btn-sugerencias">
-    💡 Queremos escucharte
-</a>
-    <div class="nav-section">
-        <nav>
-            <a href="#">Inicio</a>
-            <a href="#consolas">Consolas</a>
-            <a href="#juegos">Juegos</a>
-            <a href="#precios">Precios</a>
-            <a href="#ubicacion">Ubicación</a>
-        </nav>
-    </div>
+   
+<footer>
+    <div class="footer-contenido">
 
-    <div class="footer-sugerencias">
-        <button type="button" class="btn-sugerencias" id="btnSugerencias">Sugerencias</button>
-    </div>
-
-    <div class="modal-sugerencias" id="modalSugerencias" aria-hidden="true">
-        <div class="modal-content">
-            <button type="button" class="modal-close" id="closeSugerencias" aria-label="Cerrar"></button>
-            <h3>Envíanos tu sugerencia</h3>
-            <form id="formSugerencias" action="sugerencias.php" method="POST">
-                <label>
-                    Nombre
-                    <input type="text" name="nombre" placeholder="Tu nombre" required>
-                </label>
-                <label>
-                    Correo
-                    <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required>
-                </label>
-                <label>
-                    Sugerencia
-                    <textarea name="sugerencia" rows="5" placeholder="Escribe tu comentario" required></textarea>
-                </label>
-                <button type="submit" class="btn-enviar">Enviar</button>
-            </form>
+        <!-- Botón de sugerencias -->
+        <div class="footer-sugerencias">
+            <button type="button" class="btn-sugerencias" id="btnSugerencias">
+                💡 Queremos escucharte
+            </button>
         </div>
+
+        <!-- Navegación -->
+        <div class="nav-section">
+            <nav>
+                <a href="#">Inicio</a>
+                <a href="#consolas">Consolas</a>
+                <a href="#juegos">Juegos</a>
+                <a href="#precios">Precios</a>
+                <a href="#ubicacion">Ubicación</a>
+            </nav>
+        </div>
+
     </div>
+</footer>
+
+<!-- Ventana de sugerencias -->
+<div class="modal-sugerencias" id="modalSugerencias" aria-hidden="true" hidden>
+
+    <div class="modal-content">
+
+        <button type="button" class="modal-close"
+                id="closeSugerencias" aria-label="Cerrar">
+            &times;
+        </button>
+
+        <h3>¡Queremos escucharte!</h3>
+        <p>Tu opinión nos ayuda a mejorar la experiencia en Zybyn Gaming.</p>
+
+        <form id="formSugerencias" action="guardar.php" method="POST">
+
+             <label>
+                Nombre
+                <input type="text" name="nombre"
+                       placeholder="Tu nombre" required>
+            </label>
+
+            <label>
+                Correo electrónico
+                <input type="email" name="correo"
+                       placeholder="tucorreo@ejemplo.com" required>
+            </label>
+
+            <label>
+                Tu sugerencia
+                <textarea name="sugerencia" rows="5"
+                          placeholder="Cuéntanos qué podemos mejorar..."
+                          required></textarea>
+            </label>
+
+            <button type="submit" class="btn-enviar">
+                Enviar sugerencia
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
 
     <div class="copy">
         Copyright 2026 - &#174
